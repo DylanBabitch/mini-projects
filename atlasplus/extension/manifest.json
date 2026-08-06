@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Atlas Plus – Workload & Grade Filters",
+  "version": "0.1.0",
+  "description": "Adds full-catalog workload and median grade filtering/sorting to the UMich Atlas Browse Courses page.",
+  "permissions": ["storage", "unlimitedStorage", "alarms"],
+  "host_permissions": ["https://atlas.ai.umich.edu/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://atlas.ai.umich.edu/courses*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Atlas Plus"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["db.js", "grades.js"],
+      "matches": ["https://atlas.ai.umich.edu/*"]
+    }
+  ]
+}

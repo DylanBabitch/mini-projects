@@ -1,0 +1,159 @@
+#atlasplus-root {
+  margin: 16px 0;
+  padding: 16px 20px;
+  border: 1px solid #d6dceb;
+  border-radius: 8px;
+  background: #f7f9fd;
+  font-family: inherit;
+}
+
+#atlasplus-root .atlasplus-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+#atlasplus-root h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #24325a;
+}
+
+#atlasplus-root .atlasplus-status {
+  font-size: 12px;
+  color: #5a6478;
+}
+
+#atlasplus-root .atlasplus-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+
+#atlasplus-root #atlasplus-query {
+  flex: 1 1 260px;
+  padding: 6px 10px;
+  border: 1px solid #b9c3d9;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+#atlasplus-root .atlasplus-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#atlasplus-root .atlasplus-field label {
+  font-size: 11px;
+  color: #5a6478;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+#atlasplus-root .atlasplus-range-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#atlasplus-root .atlasplus-range-row input[type="number"] {
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid #b9c3d9;
+  border-radius: 6px;
+}
+
+#atlasplus-root .atlasplus-range-row select {
+  padding: 4px 6px;
+  border: 1px solid #b9c3d9;
+  border-radius: 6px;
+}
+
+#atlasplus-root .atlasplus-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #33415e;
+}
+
+#atlasplus-root .atlasplus-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+#atlasplus-root .atlasplus-empty {
+  color: #5a6478;
+  font-size: 13px;
+}
+
+#atlasplus-root .atlasplus-card {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid #d6dceb;
+  border-radius: 6px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.1s ease;
+}
+
+#atlasplus-root .atlasplus-card:hover {
+  box-shadow: 0 1px 6px rgba(60, 109, 234, 0.25);
+  border-color: #3c6dea;
+}
+
+#atlasplus-root .atlasplus-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+#atlasplus-root .atlasplus-code {
+  font-weight: 700;
+  color: #24325a;
+  font-size: 13px;
+}
+
+#atlasplus-root .atlasplus-stat {
+  font-size: 12px;
+  color: #33415e;
+  white-space: nowrap;
+}
+
+#atlasplus-root .atlasplus-title {
+  font-size: 12px;
+  color: #444;
+  line-height: 1.3;
+}
+
+#atlasplus-root .atlasplus-pagination {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #33415e;
+}
+
+#atlasplus-root .atlasplus-pagination button {
+  padding: 4px 10px;
+  border: 1px solid #b9c3d9;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+#atlasplus-root .atlasplus-pagination button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

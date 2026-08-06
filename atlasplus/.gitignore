@@ -1,0 +1,22 @@
+# --- Scraping components (see README.md) -----------------------------------
+# Atlas's ToS explicitly prohibits automated scraping and building tools on
+# top of it (see README.md for the specific clauses). These pieces actually
+# talk to atlas.ai.umich.edu or hold data pulled from it, and are kept local
+# only — not committed.
+
+# Raw captured pages / API responses from atlas.ai.umich.edu used during
+# development (course pages, browse listing, API responses, the ToS page).
+/*.html
+/*.json
+
+# The background crawler and its local data store.
+extension/background.js
+extension/db.js
+
+# Any exported/bundled dataset pulled from Atlas.
+extension/data/*.json
+
+# -----------------------------------------------------------------------------
+
+# Editor/OS cruft
+.DS_Store

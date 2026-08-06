@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Card Rewards Tracker</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card-bg: #ffffff;
+    --text: #1b1f24;
+    --muted: #5b6472;
+    --border: #e2e5ea;
+    --accent: #2f5fd6;
+    --chase-color: #0a5fbf;
+    --amex-color: #b08d2e;
+    --done-bg: #eef8f0;
+    --done-border: #bfe3c6;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 640px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    text-align: center;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin: 0 0 24px;
+    font-size: 0.9rem;
+  }
+
+  .toggle {
+    display: flex;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 20px;
+  }
+
+  .toggle button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .toggle button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  #card-name.chase { color: var(--chase-color); }
+  #card-name.amex { color: var(--amex-color); }
+
+  .card-header {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+
+  .card-header h2 {
+    margin: 0 0 2px;
+    font-size: 1.15rem;
+  }
+
+  .card-header .meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .progress-wrap {
+    margin-top: 12px;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  .progress-label {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .savings-banner {
+    background: linear-gradient(135deg, var(--accent), #7aa0ee);
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .savings-banner .amount {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .savings-banner .label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+
+  .savings-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    opacity: 0.95;
+  }
+
+  .benefit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .benefit {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .benefit:hover {
+    border-color: var(--accent);
+  }
+
+  .benefit.used {
+    background: var(--done-bg);
+    border-color: var(--done-border);
+  }
+
+  .benefit input[type="checkbox"] {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .benefit-body {
+    flex: 1;
+  }
+
+  .benefit-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .benefit-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  .benefit.used .benefit-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .benefit-value {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .benefit-value .no-cash {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .benefit-desc {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 3px;
+  }
+
+  .benefit-freq {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 28px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --card-bg: #1d2025;
+      --text: #f0f1f3;
+      --muted: #9aa2ad;
+      --border: #2b2f36;
+      --accent: #6f93ec;
+      --chase-color: #6f93ec;
+      --amex-color: #d8b95a;
+      --done-bg: #16241a;
+      --done-border: #2c4a34;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <h1>Credit Card Rewards Tracker</h1>
+    <p class="subtitle">Check off benefits as you use them. Your progress is saved on this device.</p>
+
+    <div class="toggle" role="tablist" aria-label="Select card">
+      <button id="btn-chase" class="active" onclick="selectCard('chase')">Chase Sapphire Preferred</button>
+      <button id="btn-amex" onclick="selectCard('amex')">Amex Gold</button>
+    </div>
+
+    <div class="savings-banner">
+      <div class="amount" id="total-saved">$0</div>
+      <div class="label">Total saved across all cards</div>
+      <div class="savings-breakdown">
+        <span id="saved-chase">Chase: $0</span>
+        <span id="saved-amex">Amex Gold: $0</span>
+      </div>
+    </div>
+
+    <div class="card-header">
+      <h2 id="card-name" class="chase">Chase Sapphire Preferred</h2>
+      <div class="meta" id="card-fee"></div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-label" id="progress-label"></div>
+      </div>
+    </div>
+
+    <div class="benefit-list" id="benefit-list"></div>
+
+    <footer>Toggle a benefit to mark it used or unused. Data is stored locally in your browser.</footer>
+  </div>
+
+<script>
+  const CARDS = {
+    chase: {
+      label: "Chase Sapphire Preferred",
+      fee: "$95 annual fee",
+      benefits: [
+        { id: "csp-hotel-credit", title: "Annual Hotel Credit", value: "$50", amount: 50, freq: "Yearly", desc: "Statement credit for hotel stays booked through Chase Travel." },
+        { id: "csp-anniversary-points", title: "Anniversary Points Bonus", value: "10%", amount: 0, freq: "Yearly", desc: "10% of total purchases back as bonus points each account anniversary." },
+        { id: "csp-doordash", title: "DoorDash Credit & DashPass", value: "$5/mo", amount: 5, freq: "Monthly", desc: "Complimentary DashPass plus monthly DoorDash credits (through 2027)." },
+        { id: "csp-lyft", title: "Lyft Credit", value: "5x pts", amount: 0, freq: "Ongoing", desc: "Earn 5x points on Lyft rides through Sept 2027." },
+        { id: "csp-instacart", title: "Instacart Credit", value: "$10/mo", amount: 10, freq: "Monthly", desc: "Statement credit toward an Instacart+ membership and grocery credits." },
+        { id: "csp-peloton", title: "Peloton Credit", value: "$10/mo", amount: 10, freq: "Monthly", desc: "Up to $120/year credit toward Peloton App One membership." },
+        { id: "csp-trip-insurance", title: "Trip Cancellation/Interruption Insurance", value: "Included", amount: 0, freq: "Per trip", desc: "Reimbursement for prepaid, non-refundable travel expenses." },
+        { id: "csp-primary-cdw", title: "Primary Rental Car Insurance", value: "Included", amount: 0, freq: "Per rental", desc: "Primary coverage for damage/theft on rental cars." },
+        { id: "csp-no-ftf", title: "No Foreign Transaction Fees", value: "0%", amount: 0, freq: "Ongoing", desc: "No fee on purchases made outside the US." },
+        { id: "csp-baggage-delay", title: "Baggage Delay Insurance", value: "Included", amount: 0, freq: "Per trip", desc: "Reimbursement for essential purchases if bags are delayed." },
+      ]
+    },
+    amex: {
+      label: "Amex Gold",
+      fee: "$325 annual fee",
+      benefits: [
+        { id: "gold-dining-credit", title: "Dining Credit", value: "$10/mo", amount: 10, freq: "Monthly", desc: "Up to $120/year at Grubhub, Cheesecake Factory, Goldbelly & more." },
+        { id: "gold-uber-credit", title: "Uber Cash", value: "$10/mo", amount: 10, freq: "Monthly", desc: "Up to $120/year in Uber Cash for rides or Uber Eats (plus Uber One membership)." },
+        { id: "gold-resy-credit", title: "Resy Credit", value: "$50 x2", amount: 50, freq: "Semi-annual", desc: "Up to $100/year at Resy restaurants, split across two $50 credits." },
+        { id: "gold-dunkin-credit", title: "Dunkin' Credit", value: "$7/mo", amount: 7, freq: "Monthly", desc: "Up to $84/year in statement credits for Dunkin' purchases." },
+        { id: "gold-hotel-credit", title: "Hotel Collection Credit", value: "$100", amount: 100, freq: "Per stay", desc: "$100 credit for a two-night minimum stay booked via Amex Travel." },
+        { id: "gold-4x-restaurants", title: "4X Points at Restaurants", value: "4x pts", amount: 0, freq: "Ongoing", desc: "4x Membership Rewards points at restaurants worldwide (up to $50k/yr)." },
+        { id: "gold-4x-groceries", title: "4X Points at Supermarkets", value: "4x pts", amount: 0, freq: "Ongoing", desc: "4x points at U.S. supermarkets (up to $25k/yr)." },
+        { id: "gold-3x-flights", title: "3X Points on Flights", value: "3x pts", amount: 0, freq: "Ongoing", desc: "3x points booked directly with airlines or on amextravel.com." },
+        { id: "gold-no-ftf", title: "No Foreign Transaction Fees", value: "0%", amount: 0, freq: "Ongoing", desc: "No fee on purchases made outside the US." },
+        { id: "gold-baggage-insurance", title: "Baggage Insurance Plan", value: "Included", amount: 0, freq: "Per trip", desc: "Supplemental coverage for lost, damaged, or stolen bags." },
+      ]
+    }
+  };
+
+  const STORAGE_KEY = "cc-rewards-tracker-state";
+
+  function loadState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  let state = loadState();
+  let currentCard = "chase";
+
+  function selectCard(key) {
+    currentCard = key;
+    document.getElementById("btn-chase").classList.toggle("active", key === "chase");
+    document.getElementById("btn-amex").classList.toggle("active", key === "amex");
+    render();
+  }
+
+  function toggleBenefit(id) {
+    state[id] = !state[id];
+    saveState(state);
+    render();
+  }
+
+  function money(n) {
+    return "$" + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  }
+
+  function savedForCard(key) {
+    return CARDS[key].benefits.reduce((sum, b) => sum + (state[b.id] ? b.amount : 0), 0);
+  }
+
+  function render() {
+    const card = CARDS[currentCard];
+    const nameEl = document.getElementById("card-name");
+    nameEl.textContent = card.label;
+    nameEl.className = currentCard;
+    document.getElementById("card-fee").textContent = card.fee;
+
+    const list = document.getElementById("benefit-list");
+    list.innerHTML = "";
+
+    let usedCount = 0;
+    card.benefits.forEach(b => {
+      const used = !!state[b.id];
+      if (used) usedCount++;
+
+      const row = document.createElement("div");
+      row.className = "benefit" + (used ? " used" : "");
+      row.onclick = (e) => {
+        if (e.target.tagName !== "INPUT") toggleBenefit(b.id);
+      };
+
+      const valueDisplay = b.amount > 0
+        ? `${b.value}`
+        : `<span class="no-cash">${b.value}</span>`;
+
+      row.innerHTML = `
+        <input type="checkbox" ${used ? "checked" : ""} onclick="toggleBenefit('${b.id}')" />
+        <div class="benefit-body">
+          <div class="benefit-title-row">
+            <span class="benefit-title">${b.title}</span>
+            <span class="benefit-value">${valueDisplay}</span>
+          </div>
+          <div class="benefit-desc">${b.desc}</div>
+          <span class="benefit-freq">${b.freq}</span>
+        </div>
+      `;
+      list.appendChild(row);
+    });
+
+    const total = card.benefits.length;
+    const pct = total ? Math.round((usedCount / total) * 100) : 0;
+    document.getElementById("progress-fill").style.width = pct + "%";
+
+    const cardSaved = savedForCard(currentCard);
+    document.getElementById("progress-label").textContent =
+      `${usedCount} of ${total} benefits used · ${money(cardSaved)} saved on this card`;
+
+    const chaseSaved = savedForCard("chase");
+    const amexSaved = savedForCard("amex");
+    document.getElementById("total-saved").textContent = money(chaseSaved + amexSaved);
+    document.getElementById("saved-chase").textContent = `Chase: ${money(chaseSaved)}`;
+    document.getElementById("saved-amex").textContent = `Amex Gold: ${money(amexSaved)}`;
+  }
+
+  render();
+</script>
+</body>
+</html>

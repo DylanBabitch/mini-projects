@@ -1,0 +1,10 @@
+# Xcode / XcodeGen generated
+ios/*.xcodeproj/
+ios/*.xcworkspace/
+ios/build/
+ios/DerivedData/
+**/xcuserdata/
+*.xcuserstate
+
+# macOS
+.DS_Store
